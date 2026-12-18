@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>TikTok sign-in | Pebble Pond</title>
+<link rel="stylesheet" href="/style.css">
+<style>
+#code{width:100%;font-family:monospace;font-size:.95rem;padding:.6rem;border:2px solid var(--pond);border-radius:6px;background:#fff}
+button{margin-top:.6rem;padding:.5rem 1.2rem;font-size:1rem;background:var(--pond);color:#fff;border:0;border-radius:6px;cursor:pointer}
+.warn{background:#fff3cd;border-left:4px solid #e0a800;padding:.6rem .9rem}
+</style>
+</head>
+<body>
+<header><h1>Pebble Pond</h1><p>TikTok sign-in for Pebble Pond Publisher</p></header>
+<nav><a href="/">Home</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Service</a></nav>
+<main>
+<div id="ok" hidden>
+<h2>Almost done</h2>
+<p>Copy this one-time code and paste it into the Pebble Pond setup script that asked for it. It expires in a few minutes.</p>
+<input id="code" readonly>
+<button id="copy" type="button">Copy code</button>
+<p class="warn">Paste it only into the setup script. Don't post it in a chat, email or anywhere else.</p>
+</div>
+<div id="err" hidden>
+<h2>Sign-in didn't finish</h2>
+<p id="errmsg"></p>
+<p>Close this tab and run the setup script again.</p>
+</div>
+<div id="none">
+<h2>Nothing to do here</h2>
+<p>This page is only used when Pebble Pond connects its own TikTok account. See our <a href="/privacy.html">Privacy Policy</a>.</p>
+</div>
+</main>
+<footer>&copy; 2026 Pebble Pond &middot; <a href="mailto:pebblepondrhymes@gmail.com">pebblepondrhymes@gmail.com</a></footer>
+<script>
+(function(){
+  var p=new URLSearchParams(location.search);
+  var code=p.get('code'), err=p.get('error');
+  if(code||err){ history.replaceState(null,'',location.pathname); document.getElementById('none').hidden=true; }
+  if(code){
+    document.getElementById('ok').hidden=false;
+    var box=document.getElementById('code'); box.value=code;
+    document.getElementById('copy').onclick=function(){ box.select(); navigator.clipboard.writeText(code).then(function(){ document.getElementById('copy').textContent='Copied'; }); };
+  } else if(err){
+    document.getElementById('err').hidden=false;
+    document.getElementById('errmsg').textContent='TikTok said: '+(p.get('error_description')||err);
+  }
+})();
+</script>
+</body>
+</html>
